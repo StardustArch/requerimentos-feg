@@ -41,19 +41,11 @@
                         {% csrf_token %}
 
                         <div class="form-field">
-                            <label for="id_tipo" class="form-label">Tipo de documento <span class="text-rose-500">*</span></label>
-                            <form action="{% url 'pedidos:resumo_pedido' %}" method="get"
-                                  class="inline w-full" up-target="#resumo-pedido" up-transition="fade-in">
-                                <select name="tipo" id="id_tipo" class="form-select w-full" required up-autosubmit>
-                                    <option value="">Selecione o tipo de documento</option>
-                                    {% for tipo in form.fields.tipo.queryset %}
-                                        <option value="{{ tipo.pk }}" {% if form.tipo.value|stringformat:"s" == tipo.pk|stringformat:"s" %}selected{% endif %}>{{ tipo.nome }}</option>
-                                    {% endfor %}
-                                </select>
-                                {% for erro in form.tipo.errors %}
-                                    <p class="form-error mt-1">{{ erro }}</p>
-                                {% endfor %}
-                            </form>
+                            <label for="{{ form.tipo.id_for_label }}" class="form-label">Tipo de documento <span class="text-rose-500">*</span></label>
+                            {{ form.tipo }}
+                            {% for erro in form.tipo.errors %}
+                                <p class="form-error mt-1">{{ erro }}</p>
+                            {% endfor %}
                         </div>
 
                         <div class="form-field">
